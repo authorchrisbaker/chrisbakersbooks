@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chris Baker | Author</title>
+<meta name="description" content="Official website of author Chris Baker. Explore books and purchase directly.">
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{--accent:#8b5cf6;--accent2:#22d3ee;--text:#e5e7eb}
+
+body{
+  margin:0;
+  font-family:'Inter',sans-serif;
+  background:radial-gradient(circle at top,#0c0f1f,#000);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+h1,h2,h3{font-family:'Cinzel',serif}
+
+nav{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  background:rgba(0,0,0,.7);
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+
+nav a{
+  padding:14px 18px;
+  cursor:pointer;
+  transition:.3s;
+}
+nav a:hover{background:rgba(255,255,255,.1)}
+
+/* PAGE TRANSITIONS */
+.page{
+  opacity:0;
+  transform:translateY(10px);
+  transition:opacity .6s ease, transform .6s ease;
+  display:none;
+  padding:50px 20px;
+  max-width:1100px;
+  margin:auto;
+}
+
+.page.active{
+  display:block;
+  opacity:1;
+  transform:translateY(0);
+}
+
+.hero{
+  height:85vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:linear-gradient(rgba(0,0,0,.75),rgba(0,0,0,.95)),url('https://images.unsplash.com/photo-1503264116251-35a269479413');
+  background-size:cover;
+}
+
+.hero h1{font-size:52px}
+
+.btn{
+  padding:12px 18px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  border-radius:8px;
+  text-decoration:none;
+  color:white;
+  display:inline-block;
+  margin:5px;
+  transition:.3s;
+}
+.btn:hover{transform:translateY(-2px)}
+
+.card{
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.08);
+  padding:25px;
+  border-radius:14px;
+  margin:25px 0;
+}
+
+.books-grid,.store-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+}
+
+.book-card img,.store-item img{
+  width:100%;
+  border-radius:10px;
+  transition:.4s;
+}
+
+.book-card img:hover,.store-item img:hover{
+  transform:scale(1.06);
+  box-shadow:0 0 25px rgba(139,92,246,.7);
+}
+
+canvas{
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:-1;
+}
+
+footer{
+  text-align:center;
+  padding:30px;
+  opacity:.6;
+}
+</style>
+</head>
+
+<body>
+<canvas id="stars"></canvas>
+
+<nav>
+<a onclick="navigate('home')">Home</a>
+<a onclick="navigate('about')">About</a>
+<a onclick="navigate('books')">Books</a>
+<a onclick="navigate('store')">Store</a>
+<a onclick="navigate('contact')">Contact</a>
+</nav>
+
+<div id="home" class="page active">
+<div class="hero">
+<h1>Stories That Stay With You</h1>
+<p>Immersive fiction blending the paranormal, history, and human emotion.</p>
+<a class="btn" onclick="navigate('books')">Explore Books</a>
+</div>
+</div>
+
+<div id="about" class="page">
+<h2>About the Author</h2>
+<div class="card">
+<p><strong>Chris Baker</strong> is a fiction writer who explores the intersections of power, ethics, and human connection through historically grounded narratives.</p>
+</div>
+</div>
+
+<div id="books" class="page">
+<h2>Books</h2>
+<div class="books-grid">
+<div class="book-card"><img src="cover1.jpg" onclick="navigate('book1')"><h3>The Hollows Beginnings</h3></div>
+<div class="book-card"><img src="cover2.jpg" onclick="navigate('book2')"><h3>Lincoln Park at Night</h3></div>
+<div class="book-card"><img src="cover3.jpg" onclick="navigate('book3')"><h3>Alchemy of Power</h3></div>
+</div>
+</div>
+
+<div id="book1" class="page"><div class="card"><h2>The Hollows Beginnings</h2><p>Reincarnation, curse, and the Hollow.</p></div></div>
+<div id="book2" class="page"><div class="card"><h2>Lincoln Park at Night</h2><p>A surreal zoo after dark.</p></div></div>
+<div id="book3" class="page"><div class="card"><h2>Alchemy of Power</h2><p>Science, ambition, and ethics in Victorian England.</p></div></div>
+
+<div id="store" class="page">
+<h2>Store</h2>
+<div class="store-grid">
+
+<div class="store-item card">
+<img src="cover1.jpg">
+<h3>The Hollows Beginnings</h3>
+<a class="btn" href="https://a.co/d/0j8SAIsy" target="_blank">Hardcover</a>
+<a class="btn" href="https://a.co/d/030TncTi" target="_blank">Paperback</a>
+<a class="btn" href="https://a.co/d/03ceyLms" target="_blank">Ebook</a>
+</div>
+
+<div class="store-item card">
+<img src="cover2.jpg">
+<h3>Lincoln Park at Night</h3>
+<a class="btn" href="https://a.co/d/00Wcw0EY" target="_blank">Hardcover</a>
+<a class="btn" href="https://a.co/d/0gnvXSmA" target="_blank">Paperback</a>
+<a class="btn" href="https://a.co/d/06c4gTwm" target="_blank">Ebook</a>
+</div>
+
+<div class="store-item card">
+<img src="cover3.jpg">
+<h3>Alchemy of Power</h3>
+<a class="btn" href="https://a.co/d/0cqVvo92" target="_blank">Hardcover</a>
+<a class="btn" href="https://a.co/d/0ajX6lxJ" target="_blank">Paperback</a>
+<a class="btn" href="https://a.co/d/0fmVhDED" target="_blank">Ebook</a>
+</div>
+
+</div>
+</div>
+
+<div id="contact" class="page">
+<h2>Contact</h2>
+<div class="card">
+<form action="https://formspree.io/f/xrerwlen" method="POST">
+<input type="text" name="name" placeholder="Your Name" required>
+<input type="email" name="email" placeholder="Your Email" required>
+<textarea name="message" placeholder="Your Message"></textarea>
+<button class="btn" type="submit">Send Message</button>
+</form>
+</div>
+</div>
+
+<footer>© 2026 Chris Baker</footer>
+
+<script>
+function navigate(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  setTimeout(()=>document.getElementById(id).classList.add('active'),50);
+}
+
+const c=document.getElementById('stars'),x=c.getContext('2d');
+c.width=innerWidth;c.height=innerHeight;
+let s=Array.from({length:120},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2}));
+function d(){
+ x.clearRect(0,0,c.width,c.height);
+ x.fillStyle='white';
+ s.forEach(o=>{
+  x.beginPath();
+  x.arc(o.x,o.y,o.r,0,Math.PI*2);
+  x.fill();
+  o.y+=.25;
+  if(o.y>c.height)o.y=0;
+ });
+ requestAnimationFrame(d);
+}
+d();
+</script>
+
+</body>
+</html>
